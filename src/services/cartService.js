@@ -1,8 +1,8 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:8081/api/cart";
+const API_URL = "https://docker-ecommerce-backend-production.up.railway.app/api/cart";
 
-const API_BASE = "http://localhost:8081/api/cart";
+const API_BASE = "https://docker-ecommerce-backend-production.up.railway.app/api/cart";
 
 export const addToCart = async (userId, productId) => {
   return await axios.post(`${API_BASE}/add`, {
@@ -23,10 +23,9 @@ export const clearCart = async (userId) => {
 
 // Remove Cart Item
 export const removeCartItem = async (cartItemId) => {
-    try {
-        await axios.delete(`${API_URL}/remove/${cartItemId}`);
-    } catch (error) {
-        console.error("Error removing item from cart", error);
-    }
+  try {
+    await axios.delete(`${API_URL}/remove/${cartItemId}`);
+  } catch (error) {
+    console.error("Error removing item from cart", error);
+  }
 };
-
